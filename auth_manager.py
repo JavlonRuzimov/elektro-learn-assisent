@@ -81,6 +81,37 @@ class AuthManager:
         Config.DEFAULT_TOKEN = new_token
 
     @classmethod
+    def _request_with_retry(
+        cls,
+        method: str,
+        url: str,
+        max_retries: int = 3,
+        timeout: int = 25,
+        **kwargs
+    ) -> requests.Response:
+        """429 va tarmoq/timeout xatoliklarida kutib qayta urinish (401 da qayta urinmaydi)."""
+        last_exc = None
+        for attempt in range(max_retries + 1):
+            try:
+                res = requests.request(method, url, timeout=timeout, **kwargs)
+                if res.status_code in (429, 502, 503, 504) and attempt < max_retries:
+                    retry_after = res.headers.get("Retry-After")
+                    try:
+                        wait_s = max(int(retry_after), 5) if retry_after else 10 * (2 ** attempt)
+                    except ValueError:
+                        wait_s = 10 * (2 ** attempt)
+                    time.sleep(min(wait_s, 60))
+                    continue
+                return res
+            except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
+                last_exc = e
+                if attempt < max_retries:
+                    time.sleep(5 * (2 ** attempt))
+                    continue
+                raise
+        raise last_exc  # pragma: no cover
+
+    @classmethod
     def login(cls, username: Optional[str] = None, password: Optional[str] = None, save_to_env: bool = True) -> str:
         """Energo ID OAuth orqali to'liq avtomatik kirish va yangi token olish"""
         u, p = cls.get_credentials()
@@ -88,7 +119,7 @@ class AuthManager:
         password = password or p
 
         # 1. Authorize URL olish
-        res = requests.get(f"{cls.BASE_URL}/auth/energo-id/authorize-url?client=web", timeout=15)
+        res = cls._request_with_retry("GET", f"{cls.BASE_URL}/auth/energo-id/authorize-url?client=web")
         if res.status_code != 200:
             raise RuntimeError(f"Authorize URL olishda xatolik: {res.status_code} {res.text}")
 
@@ -112,7 +143,7 @@ class AuthManager:
             login_payload["code_challenge"] = qs["code_challenge"]
             login_payload["code_challenge_method"] = qs.get("code_challenge_method", "S256")
 
-        r_login = requests.post(cls.OAUTH_LOGIN_URL, json=login_payload, timeout=15)
+        r_login = cls._request_with_retry("POST", cls.OAUTH_LOGIN_URL, json=login_payload)
         if r_login.status_code not in [200, 201]:
             raise RuntimeError(f"Energo ID ga kirishda xatolik ({r_login.status_code}): {r_login.text}")
 
@@ -123,7 +154,7 @@ class AuthManager:
 
         # 3. Approve (ruxsat berish)
         approve_payload = {"consent_token": consent_token}
-        r_app = requests.post(cls.OAUTH_APPROVE_URL, json=approve_payload, timeout=15)
+        r_app = cls._request_with_retry("POST", cls.OAUTH_APPROVE_URL, json=approve_payload)
         if r_app.status_code not in [200, 201]:
             raise RuntimeError(f"Approve xatoligi ({r_app.status_code}): {r_app.text}")
 
@@ -146,7 +177,7 @@ class AuthManager:
             "state": state,
             "client": "web"
         }
-        r_ex = requests.post(f"{cls.BASE_URL}/auth/energo-id/exchange", json=exchange_payload, timeout=15)
+        r_ex = cls._request_with_retry("POST", f"{cls.BASE_URL}/auth/energo-id/exchange", json=exchange_payload)
         if r_ex.status_code not in [200, 201]:
             raise RuntimeError(f"Token exchange xatoligi ({r_ex.status_code}): {r_ex.text}")
 

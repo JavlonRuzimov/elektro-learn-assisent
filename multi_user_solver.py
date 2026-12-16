@@ -20,7 +20,7 @@ class MultiUserSolver:
     kunlik 10 ta testini to'liq 100% yechuvchi va hisobot beruvchi boshqaruvchi.
     """
 
-    def __init__(self, csv_path: str = "data/employees.csv", delay_between_users: float = 2.0):
+    def __init__(self, csv_path: str = "data/employees.csv", delay_between_users: float = 60.0):
         self.csv_path = csv_path
         self.delay = delay_between_users
         self.kb = KnowledgeBase()
@@ -70,8 +70,12 @@ class MultiUserSolver:
         try:
             token = AuthManager.login(username=login, password=password, save_to_env=False)
         except Exception as e:
-            result["status"] = "LOGIN_FAILED"
-            result["message"] = f"Kirishda xatolik: {e}"
+            err_msg = str(e)
+            if self._is_transient_message(err_msg):
+                result["status"] = "NETWORK_ERROR"
+            else:
+                result["status"] = "LOGIN_FAILED"
+            result["message"] = f"Kirishda xatolik: {err_msg}"
             return result
 
         # 2. DailyPlanSolver ishga tushirish
@@ -223,6 +227,40 @@ class MultiUserSolver:
             if idx < total:
                 time.sleep(self.delay)
 
+        # Vaqtinchalik tarmoq / 429 xatoliklari uchun 1 marta qayta urinish
+        retry_indices = [
+            i for i, r in enumerate(summary["results"])
+            if r["status"] == "NETWORK_ERROR" or (
+                r["status"] in ("ERROR", "CRITICAL_ERROR") and self._is_transient_message(r.get("message", ""))
+            )
+        ]
+        if retry_indices:
+            print(f"\n[MultiUser] 🔄 {len(retry_indices)} nafar xodimda tarmoq/429 xatosi bo'ldi. 15 soniyadan keyin qayta uriniladi...")
+            time.sleep(15)
+            emp_map_retry = {e["login"]: e for e in employees}
+            for pos, res_idx in enumerate(retry_indices, 1):
+                old_res = summary["results"][res_idx]
+                emp = emp_map_retry.get(old_res["login"])
+                if not emp:
+                    continue
+                print(f"[Qayta urinish {pos}/{len(retry_indices)}] {emp['name']} ({emp['login']})...", end=" ", flush=True)
+                update_state(total, emp, f"Qayta urinilmoqda ({pos}/{len(retry_indices)})...")
+                new_res = self.solve_employee_safe(emp)
+                summary["results"][res_idx] = new_res
+                print(f"{new_res['status']} — {new_res['message']}")
+                if pos < len(retry_indices):
+                    time.sleep(self.delay)
+
+            # Qayta urinishdan keyin hisoblagichlarni yangilash
+            summary["solved"] = sum(1 for r in summary["results"] if r["status"] == "SOLVED")
+            summary["already_completed"] = sum(1 for r in summary["results"] if r["status"] == "ALREADY_COMPLETED")
+            summary["login_failed"] = sum(1 for r in summary["results"] if r["status"] == "LOGIN_FAILED")
+            summary["errors"] = sum(
+                1 for r in summary["results"]
+                if r["status"] in ("NETWORK_ERROR", "ERROR", "CRITICAL_ERROR", "PARTIAL_OR_FAILED")
+            )
+            summary["total_xp_gained"] = sum(r.get("xp_gained", 0) for r in summary["results"] if r["status"] == "SOLVED")
+
         summary["finished_at"] = datetime.now(TASHKENT_TZ).isoformat()
 
         # Batch yakunlandi holatini yozish
@@ -240,12 +278,12 @@ class MultiUserSolver:
         except Exception:
             pass
 
-        # Login yoki paroli xato bo'lgan xodimlarni Excel faylga eksport qilish
+        # Login yoki paroli xato / tarmoq xatoligi bo'lgan xodimlarni Excel faylga eksport qilish
         emp_map = {e["login"]: e for e in employees}
         failed_list = [
             {**r, **emp_map.get(r["login"], {})}
             for r in summary["results"]
-            if r["status"] in ["LOGIN_FAILED", "ERROR", "CRITICAL_ERROR", "PARTIAL_OR_FAILED"]
+            if r["status"] in ["LOGIN_FAILED", "NETWORK_ERROR", "ERROR", "CRITICAL_ERROR", "PARTIAL_OR_FAILED"]
         ]
         excel_path = None
         if failed_list:
@@ -317,6 +355,10 @@ class MultiUserSolver:
                     reason = "Login yoki parol noto'g'ri (Energo ID 401)"
                 elif "403" in reason:
                     reason = "Kirish taqiqlangan (403)"
+                elif "429" in reason or "Too many requests" in reason:
+                    reason = "Server cheklovi (429 Too many requests)"
+                elif "timed out" in reason.lower() or "timeout" in reason.lower() or "connection" in reason.lower():
+                    reason = "Server/tarmoq vaqti tugadi (Timeout)"
 
                 row_data = [
                     idx,
@@ -364,6 +406,12 @@ class MultiUserSolver:
 
         return summary
 
+    @staticmethod
+    def _is_transient_message(msg: str) -> bool:
+        """429 yoki tarmoq/timeout kabi vaqtinchalik xatolik ekanligini aniqlash"""
+        lower = msg.lower()
+        return any(k in lower for k in ("429", "too many requests", "timed out", "timeout", "connection", "502", "503", "504"))
+
     def solve_employee_safe(self, emp: Dict[str, str]) -> Dict[str, Any]:
         """Xatoliklarni ushlab qolib xavfsiz yechish"""
         try:
@@ -407,7 +455,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Multi-user ElektroLearn daily plan solver")
     parser.add_argument("--limit", type=int, default=None, help="Yechiladigan xodimlar soni (sinov uchun)")
     parser.add_argument("--login", type=str, default=None, help="Aynan bitta xodim logini")
-    parser.add_argument("--delay", type=float, default=2.0, help="Xodimlar orasidagi tanaffus (soniya)")
+    parser.add_argument("--delay", type=float, default=60.0, help="Xodimlar orasidagi tanaffus (soniya)")
     args = parser.parse_args()
 
     solver = MultiUserSolver(delay_between_users=args.delay)
