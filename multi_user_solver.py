@@ -32,7 +32,7 @@ class MultiUserSolver:
             raise FileNotFoundError(f"Xodimlar fayli topilmadi: {self.csv_path}")
 
         employees = []
-        with open(self.csv_path, "r", encoding="utf-8") as f:
+        with open(self.csv_path, "r", encoding="utf-8-sig") as f:
             reader = csv.DictReader(f)
             for row in reader:
                 status = row.get("Status", "").strip().upper()
