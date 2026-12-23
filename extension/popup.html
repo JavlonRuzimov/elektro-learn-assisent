@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElektroLearn Auto Solver</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="ElektroLearn" class="brand-logo" />
+        <div>
+          <h1>ElektroLearn</h1>
+          <p class="subtitle">Kunlik Reja Avto-Yechuvchi</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="tokenBadge" class="badge badge-warn">Token yo'q</span>
+        <button id="reloadExtBtn" class="btn-mini" title="Extensionni qayta yuklash">↻ Ext</button>
+      </div>
+    </header>
+
+    <section class="card user-card">
+      <div class="row">
+        <span class="label">Foydalanuvchi:</span>
+        <span id="userName" class="value">—</span>
+      </div>
+      <div class="row">
+        <span class="label">Energiya / XP:</span>
+        <span id="heartsXp" class="value">—</span>
+      </div>
+      <div class="row">
+        <span class="label">Bilimlar bazasi:</span>
+        <span class="kb-actions">
+          <span id="kbCount" class="value">—</span>
+          <button id="exportBtn" class="btn-mini" title="Yangilangan knowledge_base.json ni yuklab olish">⬇ Eksport</button>
+        </span>
+      </div>
+    </section>
+
+    <section class="card plan-card">
+      <div class="plan-header">
+        <span>Kunlik reja (Daily Plan)</span>
+        <span id="planPercent" class="percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+      </div>
+      <div id="planDetails" class="plan-details">Holat yuklanmoqda...</div>
+    </section>
+
+    <div id="batchInfo" class="batch-info" style="display: none;">
+      <span id="batchProgress">Xodim: 0/0</span>
+      <span id="batchStats">✓ 0 | • 0 | ✗ 0</span>
+    </div>
+
+    <div id="statusLine" class="status-line">Tayyor</div>
+
+    <div class="actions">
+      <button id="startBtn" class="btn btn-primary" disabled>▶ Start</button>
+      <select id="batchListSelect" class="select-list" title="Xodimlar ro'yxatini tanlash">
+        <option value="saralangan">Saralangan (7)</option>
+        <option value="all">Barchasi (34)</option>
+      </select>
+      <button id="batchBtn" class="btn btn-accent" title="Tanlangan ro'yxatni 1 daqiqa oraliq bilan yechish">▶ Boshlash</button>
+      <button id="stopBtn" class="btn btn-danger" style="display: none;">■ To'xtatish</button>
+      <button id="refreshBtn" class="btn btn-secondary" title="Yangilash">↻</button>
+    </div>
+
+    <section class="logs-section">
+      <div class="logs-title">Jarayon jurnali</div>
+      <div id="logsList" class="logs-list">
+        <div class="log-empty">Hali yozuvlar yo'q.</div>
+      </div>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+// Standalone Knowledge Base & Question Solver for ElektroLearn Extension
+
+const CYRILLIC_MAP = {
+  "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "yo",
+  "ж": "j", "з": "z", "и": "i", "й": "y", "к": "k", "л": "l", "м": "m",
+  "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u",
+  "ф": "f", "х": "x", "ц": "s", "ч": "ch", "ш": "sh", "щ": "sh", "ъ": "'",
+  "ы": "i", "э": "e", "ю": "yu", "я": "ya", "ў": "o'", "ғ": "g'", "қ": "q",
+  "ҳ": "h"
+};
+
+export function transliterateToLatin(text) {
+  if (!text) return "";
+  let out = "";
+  const lower = text.toLowerCase();
+  for (let i = 0; i < lower.length; i++) {
+    const ch = lower[i];
+    out += CYRILLIC_MAP[ch] !== undefined ? CYRILLIC_MAP[ch] : ch;
+  }
+  return out;
+}
+
+export function normalizeText(text) {
+  let t = transliterateToLatin(text || "");
+  t = t.replace(/['’`ʼ"]/g, "");
+  t = t.replace(/[^\p{L}\p{N}\s]/gu, " ");
+  return t.replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function jaccardSimilarity(a, b) {
+  const w1 = new Set(a.split(" ").filter(Boolean));
+  const w2 = new Set(b.split(" ").filter(Boolean));
+  if (w1.size === 0 || w2.size === 0) return 0;
+  let intersection = 0;
+  for (const w of w1) {
+    if (w2.has(w)) intersection++;
+  }
+  const union = w1.size + w2.size - intersection;
+  return union > 0 ? intersection / union : 0;
+}
+
+const COLLECTIVE_PATTERNS = [
+  "barcha javoblar",
+  "hamma javoblar",
+  "barchasi to",
+  "yuqoridagilarning barchasi",
+  "a b va v",
+  "a b va g",
+  "a b va d",
+  "a va b javoblar",
+  "a va v javoblar"
+];
+
+export class SolverEngine {
+  constructor() {
+    this.questions = {};
+    this.loaded = false;
+  }
+
+  async init() {
+    if (this.loaded) return;
+    try {
+      const url = chrome.runtime.getURL("data/knowledge_base.json");
+      const resp = await fetch(url);
+      if (resp.ok) {
+        const kb = await resp.json();
+        this.questions = kb.questions || {};
+      }
+    } catch (e) {
+      console.warn("Bundled KB load error:", e);
+    }
+
+    try {
+      const stored = await chrome.storage.local.get(["learned_questions"]);
+      if (stored && stored.learned_questions) {
+        Object.assign(this.questions, stored.learned_questions);
+      }
+    } catch (e) {
+      console.warn("Learned KB load error:", e);
+    }
+
+    this.loaded = true;
+  }
+
+  async recordAnswer(questionId, prompt, correctOptionId, optionText = "") {
+    if (!questionId || !correctOptionId) return;
+    const entry = {
+      correct_option_id: correctOptionId,
+      prompt: prompt || "",
+      option_text: optionText || ""
+    };
+    this.questions[questionId] = entry;
+    try {
+      const stored = await chrome.storage.local.get(["learned_questions"]);
+      const learned = (stored && stored.learned_questions) || {};
+      learned[questionId] = entry;
+      await chrome.storage.local.set({ learned_questions: learned });
+    } catch (e) {
+      console.warn("Failed to persist learned answer:", e);
+    }
+  }
+
+  getKnownCount() {
+    return Object.keys(this.questions).length;
+  }
+
+  findByPrompt(prompt, options) {
+    const normP = normalizeText(prompt);
+    if (!normP) return null;
+
+    let bestQ = null;
+    let bestPromptScore = 0;
+
+    for (const q of Object.values(this.questions)) {
+      const qp = q.prompt || "";
+      if (!qp) continue;
+      const normQp = normalizeText(qp);
+      if (normP === normQp) {
+        bestQ = q;
+        bestPromptScore = 1.0;
+        break;
+      }
+      const score = jaccardSimilarity(normP, normQp);
+      if (score > bestPromptScore) {
+        bestPromptScore = score;
+        bestQ = q;
+      }
+    }
+
+    if (!bestQ || bestPromptScore < 0.72) return null;
+
+    const targetText = normalizeText(bestQ.option_text || "");
+    if (!targetText) return null;
+
+    let bestOpt = null;
+    let bestOptScore = 0;
+    for (const opt of options) {
+      const normOpt = normalizeText(opt.optionText || "");
+      if (!normOpt) continue;
+      if (normOpt === targetText) {
+        return {
+          optionId: opt.id,
+          reason: `KB matn mosligi (${Math.round(bestPromptScore * 100)}%)`,
+          isKnown: true
+        };
+      }
+      const optScore = jaccardSimilarity(targetText, normOpt);
+      if (optScore > bestOptScore) {
+        bestOptScore = optScore;
+        bestOpt = opt;
+      }
+    }
+
+    if (bestOpt && bestOptScore >= 0.75) {
+      return {
+        optionId: bestOpt.id,
+        reason: `KB semantik moslik (${Math.round(bestOptScore * 100)}%)`,
+        isKnown: true
+      };
+    }
+
+    return null;
+  }
+
+  findBestAnswer(question) {
+    const options = question.options || [];
+    if (!options.length) {
+      return { optionId: "", reason: "Variantlar mavjud emas", isKnown: false };
+    }
+
+    // 1. Exact question ID lookup
+    const known = this.questions[question.id];
+    const knownId = known && (known.correct_option_id || known.correctOptionId);
+    if (knownId) {
+      const match = options.find((o) => o.id === knownId);
+      if (match) {
+        return {
+          optionId: match.id,
+          reason: "Bilimlar bazasidan tasdiqlangan ID (100%)",
+          isKnown: true
+        };
+      }
+    }
+
+    // 2. Prompt + option text match in KB
+    const kbMatch = this.findByPrompt(question.prompt || "", options);
+    if (kbMatch) return kbMatch;
+
+    // 3. Collective pattern heuristic
+    for (const opt of options) {
+      const clean = normalizeText(opt.optionText || "");
+      if (COLLECTIVE_PATTERNS.some((p) => clean.includes(p))) {
+        return {
+          optionId: opt.id,
+          reason: `Umumlashtiruvchi variant: "${(opt.optionText || "").slice(0, 35)}"`,
+          isKnown: false
+        };
+      }
+    }
+
+    // 4. Fallback: longest option text
+    const sorted = [...options].sort(
+      (a, b) => (b.optionText || "").trim().length - (a.optionText || "").trim().length
+    );
+    return {
+      optionId: sorted[0].id,
+      reason: "Hevristik tahlil (eng batafsil variant)",
+      isKnown: false
+    };
+  }
+
+  solveMatching(question) {
+    return (question.options || []).map((opt) => ({
+      leftOptionId: opt.id,
+      rightOptionId: opt.id
+    }));
+  }
+}
