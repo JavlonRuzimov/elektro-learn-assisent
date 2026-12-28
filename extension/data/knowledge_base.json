@@ -302,8 +302,8 @@
     },
     "03aae28d-ecaf-4642-9f36-5a00c4aa55ca": {
       "correct_option_id": "f2c5622e-bdf3-4db7-9301-b7830f5ddc2b",
-      "prompt": "Tashkilot rahbari yong'in-texnik komissiyasi va ko'ngilli yong'in-ni o'chirish drujinasi tavsiyalarini qancha muddatda eshitadi?",
-      "option_text": "kamida 6 oyda bir marta eshitadi."
+      "option_text": "kamida 6 oyda bir marta eshitadi.",
+      "prompt": "Tashkilot rahbari yong'in-texnik komissiyasi va ko'ngilli yong'in-ni o'chirish drujinasi tavsiyalarini qancha muddatda eshitadi? "
     },
     "27cdd0b4-de87-4928-bc7d-9289d066c06a": {
       "correct_option_id": "c863fd56-98e3-455d-bcfd-58099baef955",
@@ -322,8 +322,8 @@
     },
     "8d0fa05a-e2f0-464a-8d84-e2be3efca0fb": {
       "correct_option_id": "962f6c92-7fc9-432b-8731-0017a2af2d38",
-      "prompt": "Uzgich (otdilitel)  kaysi tarifga mos",
-      "option_text": ""
+      "option_text": "kontaktlari rele himoya ishlab tarmoq boshidagi o'chirgich o'chishi natijasida toksiz pauza vaqtida avtomatik ajraladi.",
+      "prompt": "Uzgich (otdilitel)  kaysi tarifga mos"
     },
     "c4eb00f9-422a-447b-887e-082d634a3d80": {
       "correct_option_id": "111235ce-aaca-4950-8790-fe95c768b0fa",
@@ -337,8 +337,8 @@
     },
     "ed119a00-a589-4c73-ba12-33dbd381cb5d": {
       "correct_option_id": "b517935c-685f-458c-baa5-a35313fabf88",
-      "prompt": "Rele himoyasi va avtomatikasining operativ zanjirlari va boshqarish zanjirlari -  ularda ish tugatilgandan keyin, qanday tekshirilishi kerak? ",
-      "option_text": ""
+      "option_text": "Qoida kabi, ishlatib ko'rish  yo'li bilan.",
+      "prompt": "Rele himoyasi va avtomatikasining operativ zanjirlari va boshqarish zanjirlari -  ularda ish tugatilgandan keyin, qanday tekshirilishi kerak? "
     },
     "bc604d39-6084-4803-93c9-13f79c3f37bc": {
       "correct_option_id": "8ef87ae2-ea0d-4d9c-ae1a-bc6d06aa1d0b",
@@ -357,8 +357,8 @@
     },
     "e11d1a73-e111-40c9-adea-d7b5f7bcf850": {
       "correct_option_id": "e37ae18e-a3d0-4770-88bf-206062fd7640",
-      "prompt": "Elektr uskunaning zaxira rele himoyasiga tarif bering.",
-      "option_text": ""
+      "option_text": "Zaxira himoya bu – asosiy himoya zonasini va qo'shni zonalarni xam qisqa tutashuvdan himoya qiladigan, xayallash vaqti bilan ishlaydtgan himoyaga aytiladi. ",
+      "prompt": "Elektr uskunaning zaxira rele himoyasiga tarif bering."
     },
     "99caecdb-f8c1-4e26-a092-5a0b218b2222": {
       "correct_option_id": "cc616a90-a5ef-455a-aa5a-f9f2adb6c8cd",
@@ -412,8 +412,8 @@
     },
     "13887340-da64-4ffd-8267-be491644a505": {
       "correct_option_id": "82f6fe37-a3fd-42e1-a04e-5eea5681e6a8",
-      "prompt": "60 V dan yuqori kuchlanishli RHA zanjirlar montajdan keyin qanday sinovdan o'tkaziladi?",
-      "option_text": "1000 V kuchlanish bilan 1 daqiqa. "
+      "option_text": "1000 V kuchlanish bilan 1 daqiqa. ",
+      "prompt": "60 V dan yuqori kuchlanishli RHA zanjirlar montajdan keyin qanday sinovdan o'tkaziladi?"
     },
     "87b57709-1214-461d-89a7-40524145e853": {
       "correct_option_id": "d13ae190-7c5e-478f-b2f9-5827f8f496a0",
@@ -642,8 +642,8 @@
     },
     "3e22b536-c639-4e5a-89aa-fdbb49e9c043": {
       "correct_option_id": "59ac89ee-ba82-4bed-8fff-5140f74684c8",
-      "prompt": "Ikkilamchi zanjirlar izoyatsiyasining erga nisbatan ruxsat etilgan qarshiligini ko'rsating?",
-      "option_text": "1 MOm"
+      "option_text": "1 MOm",
+      "prompt": "Ikkilamchi zanjirlar izoyatsiyasining erga nisbatan ruxsat etilgan qarshiligini ko'rsating?"
     },
     "c191a918-7fb9-4cab-95f3-909fd10341a4": {
       "correct_option_id": "d70cca13-b9ca-4f3c-a7ff-4644396c748f",
@@ -852,8 +852,8 @@
     },
     "dec03a68-1ff8-4494-87a9-927dc2f1c5c8": {
       "correct_option_id": "f261f5b6-6148-4011-93f9-a5d86991d28f",
-      "prompt": "Moyli transformatorlarda tok bo'yicha o'ta yuklama 45 foiz bo'lganda o'ta yuklash davomiyligi qancha?",
-      "option_text": "80 minut"
+      "option_text": "80 minut",
+      "prompt": "Moyli transformatorlarda tok bo'yicha o'ta yuklama 45 foiz bo'lganda o'ta yuklash davomiyligi qancha?"
     },
     "c44aa54a-7581-408f-a36c-508e3de04dc7": {
       "correct_option_id": "157c0a13-1fad-4664-8396-649ad1d60a4c",
@@ -957,8 +957,8 @@
     },
     "f9d699e6-567a-43ee-a5bb-61f533794645": {
       "correct_option_id": "da10914b-acf1-4ca3-ae77-2c4b1c1211d4",
-      "prompt": "Moyli transformatorlarda tok bo'yicha o'ta yuklama 75 foiz bo'lganda o'ta yuklash davomiyligi kancha?",
-      "option_text": "20 minut"
+      "option_text": "20 minut",
+      "prompt": "Moyli transformatorlarda tok bo'yicha o'ta yuklama 75 foiz bo'lganda o'ta yuklash davomiyligi kancha?"
     },
     "d2e7f205-50a0-49ad-ba7b-8a6f22c83235": {
       "correct_option_id": "c6e07054-ef3e-47c1-a2a4-11bdfb5690b8",
@@ -1393,9 +1393,8 @@
       "option_text": "brigadani ish joyidan vaqtincha chiqarishi shart"
     },
     "2cd50295-3615-4918-83eb-39929a6ba0cd": {
-      "correctOptionId": "0b6c78a7-946d-4b1a-9feb-0af9a552ccd5",
-      "verified": true,
-      "note": "Tayanchga chiqish (mustahkam va chidamli ekanligiga ishonch)",
+      "correct_option_id": "0b6c78a7-946d-4b1a-9feb-0af9a552ccd5",
+      "option_text": "tayanchning etarlicha mustahkam va chidamli ekanligiga ishonch hosil qilin-ganda ruxsat etiladi",
       "prompt": "Tayanchga chiqish va unda ishlashga qachon ruxsat beriladi?"
     },
     "ee2e6b29-bd6b-4fd0-971b-8be1bf13732f": {
@@ -1416,9 +1415,8 @@
       "prompt": "Ishga qo'yish naryadda qanday rasmiylashtiriladi?"
     },
     "69d75047-2def-4179-a636-047fa9c9bc57": {
-      "correctOptionId": "cd6800b7-f691-4f22-ae39-35518bc2217a",
-      "verified": true,
-      "note": "Naryad beruvchi orindoshlik yo'li bilan (ish raxbari va maxalliy navbatchisiz elektr qurilmalarda ishga qoyuvchi)",
+      "correct_option_id": "cd6800b7-f691-4f22-ae39-35518bc2217a",
+      "option_text": "ish raxbari va maxalliy navbatchisiz elektr qurilmalarda ishga qo'yuvchi",
       "prompt": "Naryad beruvchi o'rindoshlik yo'li bilan qaysi vazifalarni bajarishi mumkin?"
     },
     "0dded3b0-ec9c-41f7-a2a4-152e307f5707": {
@@ -1445,9 +1443,8 @@
       "prompt": "Ish joyini tayyorlashda shinalarni bo'shatib ajratishni, ka-bellar va simlarni ajratishni kim bajarishi mumkin ?"
     },
     "54541821-ee96-4fef-be8b-6d332c693897": {
-      "correctOptionId": "225b99ac-cae7-4e87-96b1-8a30164ed223",
-      "verified": true,
-      "note": "Ish bajaruvchi nimaga javob beradi (ish joyi muvofiqligi, yoriqnoma, himoya vositalari...)",
+      "correct_option_id": "225b99ac-cae7-4e87-96b1-8a30164ed223",
+      "option_text": "tayyorlangan ish joyining naryad ko'rsatmalariga muvofiqligiga; brigada azolariga berilgan yo'riqnomaning aniq va to'laligiga; kerakli himoya vo-sitalari, asboblar, inventarlar va moslamalarning mavjudligiga, ishga yaroqligi va ulardan to'g'ri foydalanilishiga; ish joyida to'siqlarni, xavf-sizlik belgilarini va plakatlarini, berkitish qurilmalarini saqlanishi-ga; ishlarni xavfsiz bajarilishiga va xavfsizlik texnikasi qoidalariga rioya etilishiga javob beradi",
       "prompt": "Ish bajaruvchi nimaga javob beradi?"
     },
     "79ce9156-4201-4358-b8fe-d6cd607c4f42": {
@@ -1456,15 +1453,13 @@
       "option_text": "telefon, radio yoki chopar orqali ishga qo'yuvchiga, ish raxbariga yoki ish bajaruvchiga berilishi mumkin"
     },
     "917435ec-1b1e-480b-a50e-445668efebbc": {
-      "correctOptionId": "b0824fe0-c09a-4f21-9e80-d6e3cc20ef38",
-      "verified": true,
-      "note": "Ish rahbarining javobgarligi (barcha xavfsizlik choralarining bajarilishi va etarliligi)",
+      "correct_option_id": "b0824fe0-c09a-4f21-9e80-d6e3cc20ef38",
+      "option_text": "ish raxbari naryadda ko'rsatilgan barcha xavfsizlik choralarining bajari-lishi va etarliligi, ishga qo'yuvchi va ish bajaruvchi tomonidan brigada azo-lariga berilgan yo'riqnomaning sifati va to'liqligi uchun shuningdek ish jarayonida ishni xavfsiz olib borishni tashkil qilish uchun javob beradi",
       "prompt": "Ish rahbarining javobgarligi nimadan iborat?"
     },
     "ac4750fa-e55b-4592-9d57-00059291c52a": {
-      "correctOptionId": "0690e6f8-683d-466d-a0d9-f0aad40767fc",
-      "verified": true,
-      "note": "Izolyatsiyalovchi osmalarda harakatlanish (ushlab turuvchi bir yoki kop zanjirli...)",
+      "correct_option_id": "0690e6f8-683d-466d-a0d9-f0aad40767fc",
+      "option_text": "ushlab turuvchi bir yoki ko'p zanjirli (izolyatorlarning ikki va undan ortiq shodalari bilan) va ko'p zanjirli tortib turuvchi osmalar bo'ylab xarakat qilishga ruxsat beriladi",
       "prompt": "Izolyatsiyalovchi osmalarda ishlashda qaerda xaraktlanishga ruxsat beriladi?"
     },
     "18528da6-d0d5-40f6-8932-e9ed00f2a914": {
@@ -1492,15 +1487,13 @@
       "prompt": "Ish joyini tayyorlashga va ishlashga ruxsat etgan yoki uni o'rnini almashtirgan shaxsning ruxsatini (farmoyishini) olmasdan elektr qurilmani elektr tarmoqqa ulash mumkinmi?"
     },
     "f9caef69-ae6c-480c-a73d-473f03275f48": {
-      "correctOptionId": "0a91e86e-5bf2-4ea7-a2b7-f9eb84fc70c8",
-      "verified": true,
-      "note": "Nechta naryad yoki farmoyish (navbatma-navbat birdaniga bir necha)",
+      "correct_option_id": "0a91e86e-5bf2-4ea7-a2b7-f9eb84fc70c8",
+      "option_text": "navbatma-navbat ishlarga qo'yish va ular bo'yicha ishlash uchun birdaniga bir necha naryadlar va farmoyishlar berilishi mumkin",
       "prompt": "Ish bajaruvchiga (kuzatuvchiga) va ishga qo'yuchiga nechta naryad yoki farmoyish berilishi mumkin?"
     },
     "eb5939ca-8014-4e05-b0a5-f03e9b72535e": {
-      "correctOptionId": "5c9a7b0a-b535-47f0-8cc5-64637dca18ac",
-      "verified": true,
-      "note": "Ish bajaruvchi EX guruhi (1000V yuqori IV guruh, 1000V gacha III guruh)",
+      "correct_option_id": "5c9a7b0a-b535-47f0-8cc5-64637dca18ac",
+      "option_text": "1000 Vdan yuqori kuchlanishli elektr qurilmada IV guruh, 1000 V gacha kuchlanishli elektr qurilmada III guruhga ega bo'lishi shart",
       "prompt": "Ish bajaruvchi EX bo'yicha nechanchi guruh bo'lishi kerak?"
     },
     "4471737d-cea3-4ee4-b839-aac83fcb7a47": {
@@ -1538,9 +1531,8 @@
       "prompt": "Ish jarayonida ish bajaruvchi (kuzatuvchi) brigada azolari ustidan nazoratni qanday olib borishi kerak?"
     },
     "22f0278d-746e-4f5a-82a7-c53ac924a119": {
-      "correctOptionId": "ea2264d5-3ed8-4eda-bee0-b1808ae431be",
-      "verified": true,
-      "note": "Ish toliq tugaganligi togrisida xabar berish (ishga qoyuvchiga, u yoq bolsa ruxsat berganga)",
+      "correct_option_id": "ea2264d5-3ed8-4eda-bee0-b1808ae431be",
+      "option_text": "ishga qo'yuvchiga, u yo'q bo'lgan holda ish joyini tayyorlashga va ishga qo'yishga ruxsat bergan shaxsga xabar berishi shart",
       "prompt": "Ish bajaruvchi ish to'liq tugaganligi to'g'risida kimga xabar beradi?"
     },
     "b26a3d6b-549b-44b3-ab9a-cc18e05a2f46": {
@@ -1560,9 +1552,8 @@
       "prompt": "KMT brigadasi ishlayotgan HL uchastkasiga erga ulagichni kim o'rnatishi va olib tashlashi mumkin?"
     },
     "e5cc174a-a5fa-4fdb-88b1-bd64ad8c934f": {
-      "correctOptionId": "ecb97704-14f3-4d48-8806-dc1f1c765e0f",
-      "verified": true,
-      "note": "Ish joyini tayyorlash qachon toxtatiladi (choralarning togriligi va yetarliligiga shubha bolganda)",
+      "correct_option_id": "ecb97704-14f3-4d48-8806-dc1f1c765e0f",
+      "option_text": "ish joyini tayyorlashga taaluqli choralarning to'g'riligiga va etarligiga, shuningdek ishning xavfsiz bajarilishiga shubxa paydo bo'lganda, ushbu ish joyini tayyorlash to'xtatilishi shart",
       "prompt": "Qaysi xolatda ish joyini tayorlash to'xtatiladi?"
     },
     "e74aefd1-2c3f-4f90-9132-56cd74bc76ab": {
@@ -1578,9 +1569,8 @@
       "prompt": "Naryad nima?"
     },
     "7679cbba-59b2-4f35-9b71-9a6c720696ec": {
-      "correctOptionId": "02478755-46d3-49a3-b46f-799106a95935",
-      "verified": true,
-      "note": "Navbatchi brigada tarkibiga (tezkor jurnalga yozib qoyilib)",
+      "correct_option_id": "02478755-46d3-49a3-b46f-799106a95935",
+      "option_text": "o'zidan yuqori turuvchi navbatchining ruxsati bilan naryadga kiritilmas-dan, lekin tezkor jurnalda yozib qo'yilib, tamirlash brigadasida ishlashga jalb qilinishi mumkin",
       "prompt": "Navbatchi xodim brigada tarkibiga qanday tartibda kiriti-ladi?"
     },
     "6c116d00-ac95-4c79-9e74-9f3e8c78803e": {
@@ -1719,15 +1709,13 @@
       "prompt": "Agar naryadni to'ldirishda jadvaldagi bo'sh satrlarga va ma-tnga yozish uchun joy etishmasa nima qilish kerak?"
     },
     "874a189f-90ab-49e6-b526-46e7d88c7d66": {
-      "correctOptionId": "5d3463bd-c849-4bdf-a800-bfc6a4109bb0",
-      "verified": true,
-      "note": "Topshiriladi satriga (uskunaning nomi, ulanmalari hamda ishning mazmuni)",
+      "correct_option_id": "5d3463bd-c849-4bdf-a800-bfc6a4109bb0",
+      "option_text": "ishlash kerak bo'lgan elektr qurilmaning nomi va uning ulanmalari, ham-da ishning mazmuni ko'psatiladi",
       "prompt": "Podstantsiyalarning elektr qurilmalarida va kabel liniya-larda ishlaganda, naryadning “topshiriladi” degan qatoriga nima yozi-ladi?"
     },
     "8b21a3fb-b36f-482b-bd08-d30f47b2a321": {
-      "correctOptionId": "21be9870-c267-4910-8bdd-d98a057142d8",
-      "verified": true,
-      "note": "V guruhni olish uchun (har bir band talablarining kelib chiqishini aniq bilishi)",
+      "correct_option_id": "21be9870-c267-4910-8bdd-d98a057142d8",
+      "option_text": "V guruhni olish uchun bundan tashqari yana xavfsizlik qoidalarida qayd qilingan har bir band talablarining kelib chiqishini aniq bilishi shart",
       "prompt": "V guruhni olish uchun xodim nimani bilishi kerak?"
     },
     "946f1c52-1138-48c8-b745-d73f51928924": {
@@ -1737,9 +1725,8 @@
       "prompt": "1000 Vgacha kuchlanishli elektr qurilmada farmoyish bilan ish bajarganda, ish bajaruvchi qisqa muddatga ish joyidan ketishi mumkinmi?"
     },
     "fb6bddeb-c4a1-4f16-b02c-c8d0af789643": {
-      "correctOptionId": "6a832149-32ff-4a2a-a1f3-bd2d7584e554",
-      "verified": true,
-      "note": "Tayanchlarni mustahkamlash zaruriyati (ish rahbari yoki ish bajaruvchi)",
+      "correct_option_id": "6a832149-32ff-4a2a-a1f3-bd2d7584e554",
+      "option_text": "ish raxbari yoki ish bajaruvchi",
       "prompt": "Tayanchlarni mustaxkam turganiga shubha tug'ilgan taqdirda, ularni mustaxkamlash zaruriyatini kim aniqlaydi?"
     },
     "28719133-ac94-48ca-8585-582479d8b73f": {
@@ -1829,9 +1816,8 @@
       "prompt": "Xodimga qachon I guruh beriladi?"
     },
     "3f21954f-91b5-4927-9eb5-f555c1eba68b": {
-      "correctOptionId": "52e5d326-cdcd-4cc4-bcd1-6cdd76806bd8",
-      "verified": true,
-      "note": "18 yoshga to'lmagan shaxslarga nechanchi guruh berilishi mumkin (II guruhdan yuqori guruh berishga ruxsat etilmaydi)",
+      "correct_option_id": "52e5d326-cdcd-4cc4-bcd1-6cdd76806bd8",
+      "option_text": "18 yoshga to'lmagan shaxslarga II guruhdan yuqori guruh berishga ruxsat etilmaydi",
       "prompt": "18 yoshga to'lmagan shaxslarga nechanchi guruh berilishi mum-kin?"
     },
     "bee4c2d4-c441-4d91-a5d5-87cfd082b145": {
@@ -1958,9 +1944,8 @@
       "prompt": "Ish jarayonida ishni xavfsiz olib borishga qaysi shaxslar javobgar?"
     },
     "893e37ad-1455-460a-9947-35842dacc974": {
-      "correctOptionId": "22dc6a42-4157-4299-a5f5-2abbfd55afe8",
-      "verified": true,
-      "note": "Kontaktlari korinmaydigan apparatlar ochirilgan holati (apparatlardan chiqqan qisqichlarda yoki ushbu apparatlar orqali ulanadigan... kuchlanish yoqligini tekshirish)",
+      "correct_option_id": "22dc6a42-4157-4299-a5f5-2abbfd55afe8",
+      "option_text": "apparatlardan chiqqan qisqichlarda yoki ushbu apparatlar orqali ulanadi-gan chiquvchi shinalarda, simlarda yoki uskunaning qisqichlarida kuchlanish yo'qligini tekshirish yo'li bilan aniqlanadi",
       "prompt": "1000 Vgacha kuchlanishli, kontaktlari ko'rinmaydigan kom-mutatsion apparatlarni (tortib chiqarilmaydigan avtomatlar, paketli o'chirgichlar, yopiq holda ishlangan rubilniklar va xakozolar) o'chiril-gan holatini qanday aniqlasa bo'ladi?"
     },
     "72ddbf4f-c8bf-43b1-9342-b1b23fb91a37": {
@@ -2091,9 +2076,8 @@
       "prompt": "Podstantsiyalar elektr qurilmalarida va KLda ish bajaril-ganda naryadning 1-jadvaliga nima yoziladi?"
     },
     "fef585a0-714f-4786-b4c8-b6a165671032": {
-      "correctOptionId": "450748f7-1e2b-4c2d-8c41-1d7d98e51dfe",
-      "verified": true,
-      "note": "Brigadani nechta naryad bilan ishga qoyshga ruxsat beriladi (faqat bitta naryad bilan)",
+      "correct_option_id": "450748f7-1e2b-4c2d-8c41-1d7d98e51dfe",
+      "option_text": "brigadani faqat bitta naryad bilan ishga qo'yishga ruxsat etiladi",
       "prompt": "Brigadani nechta naryad bilan ishga qo'yshga ruxsat beriladi?"
     },
     "4da7e975-a537-496f-9719-1c93e3457d3b": {
@@ -2181,9 +2165,8 @@
       "prompt": "Yopiq taqsimlash qurilmalarida payvandlash va boshqa yong'in chiqishi xavfi bo'lgan ishlarini bajarish mumkinmi? (1-ilova. 5.1.297)"
     },
     "005cd2de-1b1e-48a2-a307-0a299c730d59": {
-      "correctOptionId": "b5b3ceb8-a3a7-43dd-9ecd-0e7471e8f7fd",
-      "verified": true,
-      "note": "FVV qutqaruv bolinmalari kelgunga qadar yonginni ochirish rahbari nima tashkil etadi (barcha bandlar toliq)",
+      "correct_option_id": "b5b3ceb8-a3a7-43dd-9ecd-0e7471e8f7fd",
+      "option_text": "yong'in joyidan barcha begona kishilarni chiqarib yuborishni; yong'in sodir bo'lgan joyni, tarqalishi mumkin bo'lgan yo'llarni va yuzaga keladigan yangi yong'in (tutash) o'choqlarini aniqlashni; avtomatik yong'in o'chirish tizimining ulanishini, u ishlamay qolgan taqdirda qo'l bilan ulashni tekshirishni; yong'inni o'chirishni taminlash maqsadida tayyorgarlik ishlarini bajarishni tashkilotning xodimlari va yong'inni o'chirish vositalari bilan yong'inni o'chirishni; harakatning xavfsiz yo'nalishi, suv manbalari joylashgan joyi, yong'in-qutqaruv avtomobillarini erga ulash joylarini yaxshi biladigan shaxslar tomonidan FVV yong'in-qutqaruv bo'linmalarini kutib olishni tashkil etishga majbur",
       "prompt": "FVV hududiy yong'in-qutkaruv bo'linmalari kelgunga qadar yong'inni o'chirish raxbari nimani tashkil etishi kerak? (3.3.106)"
     },
     "56fd6eef-8e8b-4ea9-bd34-4a0eba26b3bd": {
@@ -2272,9 +2255,8 @@
       "prompt": "Xodimlarning malakasini oshirishni tashkil etish javob-garligi kimga yuklatiladi?"
     },
     "d264bfb2-b683-4e4e-a0e7-e73e7c8e2501": {
-      "correctOptionId": "4e6a5937-17c9-4549-b7a7-083a69f0d81c",
-      "verified": true,
-      "note": "Xodimlar qaysi qoidalardan bilim sinovidan otishlari kerak (texnik ekspluatatsiya qilish, xavfsizlik texnikasi, yongin xavfsizligi qoidalari hamda mehnatni muhofaza qilishga oid...)",
+      "correct_option_id": "4e6a5937-17c9-4549-b7a7-083a69f0d81c",
+      "option_text": "xodimlar texnik ekspluatatsiya qilish, xavfsizlik texnikasi, yong'in xavfsizligi qoidalari hamda mehnatni muhofaza qilishga oid amaldagi meyor va yo'riqnomalardan",
       "prompt": "Xodimlar kaysi qoidalardan bilim sinovidan o'tishlari kerak?"
     },
     "8daf7541-5062-4542-a03b-e4c148094c28": {
@@ -2309,8 +2291,8 @@
     },
     "ccbd5fb4-fdc0-42e1-ba7d-ca017b713fb0": {
       "correct_option_id": "0ab09d25-e40c-4a6e-ada2-2367c4c62d94",
-      "prompt": "",
-      "option_text": "Verified Test 4"
+      "option_text": "uning qulashi yoki qo‘zg‘alishini oldini olinishi shart",
+      "prompt": "Tayanchning detallarini almashtirishda nimaning oldi olini-shi kerak?"
     },
     "f4fd15b5-c96d-49e0-b8c7-666f826a3b2c": {
       "correct_option_id": "5e56d2d4-4813-4574-b62f-10c5595e8a98",
@@ -2339,8 +2321,8 @@
     },
     "4540e4ba-dced-4ef2-a375-6c24812a87c6": {
       "correct_option_id": "5c6c5f57-5736-4b3f-bf9d-adb1f854a86b",
-      "prompt": "",
-      "option_text": "qish paytida ruxsat etiladi"
+      "option_text": "qish paytida ruxsat etiladi",
+      "prompt": "Faqat chaqmokdan hosil bo‘lgan o‘ta kuchlanishdan ximoyalash uchun ishlatiladigan ochiq taqsimlash qurilmalaridagi ventilli raz-ryadlagichlarni o‘chirib qo‘yish mumkinmi?"
     },
     "2285ff69-c3c2-4985-94f0-a75557f9b61c": {
       "correct_option_id": "2d703c9b-7c69-48ff-ba5b-5727f3e112c2",
@@ -2394,8 +2376,8 @@
     },
     "0bf2a262-865d-4eb0-b457-9147d8e6595c": {
       "correct_option_id": "a8e8debb-1112-494c-879c-deafed494ab4",
-      "prompt": "",
-      "option_text": "xodim zudlik bilan ob’ektning smena boshlig‘iga..."
+      "option_text": "xodim zudlik bilan ob’ektning smena boshlig‘iga yoki tashkilot raxbariyati-ga, a’loqa mavjud bo‘lsa yong‘in-qutqaruv bo‘linmalariga habar berishi va mav-jud yong‘in o‘chirish vositalari bilan yong‘inni o‘chirishga kirishishi shart",
+      "prompt": "Yong‘in o‘chog‘ini birinchi bo‘lib payqagan xodimning xarakati kanday bo‘lishi kerak?"
     },
     "6386b044-16e4-4322-a621-7eb1d2cfb3ce": {
       "correct_option_id": "b83ab75f-e364-4200-8772-66e6b7b3be63",
@@ -2454,8 +2436,8 @@
     },
     "2ddb9da2-d1a8-4f64-b100-5db27ac04ba8": {
       "correct_option_id": "2bfaac8c-0b10-49e2-9a6a-768379851c56",
-      "prompt": "",
-      "option_text": "uskunalarga xizmat ko‘rsatish bo‘yicha yo‘riqnomalar..."
+      "option_text": "uskunalarga xizmat ko‘rsatish bo‘yicha yo‘riqnomalar, uskunalar va qurilma-lar sxemalarining ro‘yxati, xodimlarning xuquqlari va majburiyatlari va javobgarligi, ish bo‘yicha bog‘liq bo‘lgan yuqori turuvchi, bo‘ysinuvchi va boshqa xodimlarning o‘zaro munosabatlari",
+      "prompt": "Har bir ish joyi bo‘yicha lavozim yo‘riqnomalarida nimalar ko‘rsatilishi kerak?"
     },
     "4e6cd9f6-d06b-4f34-9b90-54961b69eaef": {
       "correct_option_id": "e2b2f563-9e32-4ba2-94fb-ecfab4898f37",
@@ -2504,8 +2486,8 @@
     },
     "7cc97ec7-d3d0-469f-99ba-ef55eac16bfe": {
       "correct_option_id": "c86dcfd8-b9f2-4b52-8dff-9e4a0bb18ec3",
-      "prompt": "",
-      "option_text": "diametri 4 mm bo‘lgan rux bilan ishlov berilgan (otsinkovkalangan) yumshoq oq po‘lat simlar..."
+      "option_text": "diametri 4 mm bo‘lgan rux bilan ishlov berilgan (otsinkovkalangan) yumshoq oq po‘lat simlar, diametri 5-6 mm bo‘lgan rux bilan ishlov berilmagan katanka simlardan foydalaniladi",
+      "prompt": "Yog‘och tayanch va ulama qism (pasinka)larga bandaj qilish uchun qanday simlardan foydalaniladi?"
     },
     "ceadc40e-506a-433e-94cd-d64f239baf8f": {
       "correct_option_id": "204685fc-91c7-4f32-9b6d-1954121d520b",
@@ -2514,13 +2496,13 @@
     },
     "4c074972-4bb5-4049-883a-2ce02e29bec3": {
       "correct_option_id": "c9f55ab5-9ae5-43b1-a667-da849431baa9",
-      "prompt": "",
-      "option_text": "jarohatlar chuqurligi bo‘yicha barcha kuyishlar to‘rtta darajaga bo‘linadi"
+      "option_text": "jarohatlar chuqurligi bo‘yicha barcha kuyishlar to‘rtta darajaga bo‘linadi",
+      "prompt": "Kuyishlar nechta darajali bo‘ladi?"
     },
     "cf22e491-dc94-4438-881b-977e95e0c962": {
       "correct_option_id": "0bf21952-4ba8-42d7-82cc-739138240120",
-      "prompt": "",
-      "option_text": "80 minut"
+      "option_text": "80 minut",
+      "prompt": "Moyli transformatorlarda tok bo‘yicha o‘ta yuklama 45 foiz bo‘lganda o‘ta yuklash davomiyligi qancha?"
     },
     "514ef74d-3716-4ee9-80b9-77c1c9716ddf": {
       "correct_option_id": "ac5d0c2d-a41f-48d0-9a3c-6ca3649e9f0f",
@@ -2574,8 +2556,8 @@
     },
     "bd40f33a-d3c7-4f00-9666-4adeb1a29150": {
       "correct_option_id": "782cb0ac-7196-4bc3-8db7-32452f73b4bc",
-      "prompt": "",
-      "option_text": "5 xil bo‘ladi"
+      "option_text": "5 xil bo‘ladi",
+      "prompt": "Yo‘riqnomalar necha xil bo‘ladi?"
     },
     "95b5752b-8e16-40c6-b7a2-55932faa06f0": {
       "correct_option_id": "670e24a4-1c68-4410-a809-af672ac7e9c4",
@@ -2801,6 +2783,101 @@
       "correct_option_id": "19f18eaf-c100-4892-971e-085bfba40847",
       "option_text": "tashkilotda boshqaruv xodimlari va mamuriy-texnik xodimlarning yon-g'inlarning oldini olish va yong'inga qarshi himoya bo'yicha ishlarda faol qatnashish-larini taminlash maqsadida doimiy faoliyat yuritadigan yong'in-texnik komissiyasini tashkil etish maqsadga muvofiqdir",
       "prompt": "Tashkilotlarda yong'in-texnik komissiyasi nima maqsadda tash-kil etiladi? (1.2.24)"
+    },
+    "04b605dd-7f36-4ad3-9384-cc582a39cf4d": {
+      "correct_option_id": "89dc52b4-9d61-42bc-bb2e-f793e5ddcbde",
+      "option_text": "2 xil",
+      "prompt": "Uskunalarni ta’mirlash uchun talabnomalar necha xil bo‘ladi?"
+    },
+    "06a0a4d8-7176-419f-b7fe-56d07341d50b": {
+      "correct_option_id": "cd4beda2-9c73-4adc-9ecd-1c5572d44c66",
+      "option_text": "grafikni tasdiqlagan tegishli ma’muriy-texnik xodimning ruxsati bi-lan",
+      "prompt": "Tezkor xodimlardan birini ikkinchisiga almashtirishga kim ruxsat berishi mumkin?"
+    },
+    "12c0ad0d-673c-4c6f-a7a7-572140694275": {
+      "correct_option_id": "c58a56fd-3797-4423-a262-b692bc27772f",
+      "option_text": "diametri 4 mm bo'lgan rux bilan ishlov berilgan (otsinkovkalangan) yumshoq oq po'lat simlar, diametri 5-6 mm bo'lgan rux bilan ishlov berilmagan katanka simlardan foydalaniladi",
+      "prompt": "Yog'och tayanch va ulama qism (pasinka)larga bandaj qilish uchun qanday simlardan foydalaniladi?"
+    },
+    "1869156e-0691-4d66-8bcc-77dc7513f879": {
+      "correct_option_id": "a6f3288e-7f6c-4793-a172-a431f0846427",
+      "option_text": "120 minut",
+      "prompt": "Moyli transformatorlarda tok bo‘yicha o‘ta yuklama Z0 foiz bo‘l-ganda o‘ta yuklash davomiyligi qancha?"
+    },
+    "1a9e0951-6931-414e-9e97-2c28292ffa05": {
+      "correct_option_id": "9b5f14b9-5b62-4636-8e37-048365b9ab4e",
+      "option_text": "I guruhga ega bo‘lish uchun, ushbu elektr qurilmada elektr xavfsizligi bo‘yi-cha yo‘riqnoma olib, uni yo‘riqnomalarni ro‘yxatga olish jurnalida qayd qi-lish kifoya",
+      "prompt": "Xodimga qachon I guruh beriladi?"
+    },
+    "236a86cd-de9a-4504-8ac1-e8e3ce61452c": {
+      "correct_option_id": "66ad909c-375b-4710-ae66-ee5d3f09a3bf",
+      "option_text": "hushsizlik - bu to‘satdan, miyadan qonning ketib qolishi sababli qisqa vaqtga (bir necha soniyadan bir necha daqiqagacha) hushni yo‘qotishdir Dispetcher ______________",
+      "prompt": "Hushsizlik nima?"
+    },
+    "35865ffd-7dea-492d-833e-67896ddeeb07": {
+      "correct_option_id": "892d9bbc-dea6-408f-a173-81664701a215",
+      "option_text": "Ishchi qism, zaryadlovchi uskuna va 110 kV kuchlanishli izolyatsiyalovchi teleskopik shtangadan",
+      "prompt": "Kontaktsiz kuchlanish ko'rsatkichi qaysi qismlardan iborat? (2.1.39)"
+    },
+    "39b9419d-9356-4c0c-ba88-1c4bac85f602": {
+      "correct_option_id": "8145eb61-25cb-4af9-8837-f0d75e481c7f",
+      "option_text": "gazlardan zaharlanganda odamda bosh og'rig'i, chakkada dukkilash, quloqda shang'illash, umumiy holsizlik paydo bo'ladi, bosh aylanishi, yurakning tez urib ketishi, ko'ngil aynishi va qayt qilishi mumkin",
+      "prompt": "Gazlardan zaharlanganda odamda qanday o'zgarishlar sodir bo'ladi?"
+    },
+    "432249f2-b2ac-40a8-935b-b59938fcac0a": {
+      "correct_option_id": "d595e5a6-205e-450c-9708-2d5cde51bcf6",
+      "option_text": "charchagan odamning ko'lini oldinga cho'zib, bilagi tagiga elkasini tutishi va «bras» usuli bilan suzib, o'zi bilan birga olib ketishi kerak",
+      "prompt": "Suzib charchagan odamga qanday yordam ko'rsatish kerak?"
+    },
+    "4800858c-f9af-4256-810d-55d84837ad1a": {
+      "correct_option_id": "985f825f-d8eb-4234-a76e-297806e84e92",
+      "option_text": "malakasi, malumoti, ish staji va bajarilgan ishning xususiyatidan qatiy nazar barcha xodimlar",
+      "prompt": "Takroriy (davriy) yo'riqnomadan kimlar o'tadi?"
+    },
+    "53882729-445a-4db1-bee7-88c51e212c0f": {
+      "correct_option_id": "a21c9f17-d8a0-4fbf-8957-db0849118e41",
+      "option_text": "zaharlanishlarda jabrlanuvchini darhol gazlangan zonadan olib chiqish, nafas olishiga xalal beruvchi kiyimining tugmalarini echish, toza havo kelishini taminlash, jabrlanuvchini yotqizish, oyog'ini ko'tarib qo'yish, badanini ishqalash, ustiga issiq narsa yopib qo'yish, nashatir spirti hidlatib turish kerak",
+      "prompt": "Zaharlanganda birinchi yordam qanday ko'rsatiladi?"
+    },
+    "57fe9926-cb61-410a-91ca-b13014217e8f": {
+      "correct_option_id": "82e5b3ea-cc1b-452f-86bf-68509ab4dc46",
+      "option_text": "tuzilish prinsipi yerga ulashni taqozo etuvchi hollardan tashqari, boshqa barcha holatlarda yerga ulanmaydi",
+      "prompt": "O‘lchov shtangalari qachon yerga ulanmaydi?"
+    },
+    "58a814aa-8b60-4a77-8f8d-d421470849d9": {
+      "correct_option_id": "c4bafa89-fe78-4d07-92cf-0ff0026ced31",
+      "option_text": "xodimlar texnik ekspluatatsiya qilish, xavfsizlik texnikasi, yong‘in xavfsizligi qoidalari hamda mehnatni muhofaza qilishga oid amaldagi me’yor va yo‘riqnomalardan",
+      "prompt": "Xodimlar kaysi qoidalardan bilim sinovidan o‘tishlari kerak?"
+    },
+    "68acd467-bde6-440a-8dd3-f63ba68760d5": {
+      "correct_option_id": "2bf9c8ca-1075-4bd6-9492-94408a4ae642",
+      "option_text": "chalqancha suzib tomir tortiishgan oyoqni oldinga cho‘zish va barmoqlarini o‘ziga qaratib tortish tavsiya etiladi Usta ______________",
+      "prompt": "Suzayotgan odamning boldir mushaklarida tomir tortishib qolsa nima kilish tavsiya etiladi?"
+    },
+    "6d8f98b3-515b-4757-8e12-aa12f7019b85": {
+      "correct_option_id": "8fdde697-ebd9-44ca-bf97-ad83ce58ddf4",
+      "option_text": "namunaviy va qabul qilish-topshirish",
+      "prompt": "Ximoya vositalarini sinovdan o'tkazish qanday tartibda amal-ga oshiriladi? (3)"
+    },
+    "929f99e1-3d41-4f05-9fbf-009eb02c9647": {
+      "correct_option_id": "37836303-46b4-4e9f-b611-455a9b08eef8",
+      "option_text": "a, b va g javoblar to'g'ri",
+      "prompt": "Xar bir lavozim (kasb) bo'yicha dublyorlik muddati qancha?"
+    },
+    "b23951bb-1627-496b-af40-84a8c64ced51": {
+      "correct_option_id": "c9e97470-efae-4579-987c-2255649b52fe",
+      "option_text": "TEQQda belgilangan muddatlarda qayta ko‘rib chiqiladi",
+      "prompt": "Yong‘in xavfsizligi bo‘yicha yo‘riqnomalar qancha muddatda qay-ta ko‘rib chiqilishi kerak?"
+    },
+    "ce38fcae-adc1-48b0-8746-c9d218e45493": {
+      "correct_option_id": "6cd3ba87-a1f5-42f3-9e42-f1e0bd18f0af",
+      "option_text": "har kuni",
+      "prompt": "Ma’muriy-texnik xodimlar tezkor xujjatlarni qancha mud-datda tekshirib turishi kerak?"
+    },
+    "e479fbfe-aa6e-41de-a846-eee21d60351a": {
+      "correct_option_id": "8805b8c7-35d3-45b1-bf03-5623b8833780",
+      "option_text": "xodimning dublyorlik muddatini (asosiy dublyorlik davomiyligidan ko'p bo'lmagan muddatga) uzaytirishga va qo'shimcha avariyaga qarshi nazorat mashg'uloti o'tkazishga ruxsat etiladi",
+      "prompt": "Agar xodim dublyorligi davrida tezkor ishlarni bajarish bo'yicha etarlicha ko'nikmaga ega bo'lmagan bo'lsa yoki avariyaga qarshi nazorat mashg'ulotlarida “qoniqarsiz” baho olsa nima qilish kerak?"
     }
   },
   "theories": {
