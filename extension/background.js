@@ -561,9 +561,10 @@ async function solveDailyPlanWithToken(tokenOverride = null, label = "") {
         tokenOverride
       );
 
+      const alreadyById = Boolean(solver.questions[q.id] && (solver.questions[q.id].correct_option_id || solver.questions[q.id].correctOptionId));
       if (submitRes.isCorrect) {
         await solver.recordAnswer(q.id, q.prompt, optId, chosenText);
-        if (wasNew) state.stats.newLearned++;
+        if (wasNew || !alreadyById) state.stats.newLearned++;
       } else if (submitRes.correctOptionId) {
         const correctObj = (q.options || []).find((o) => o.id === submitRes.correctOptionId);
         const correctText = correctObj ? correctObj.optionText : submitRes.correctOptionId;
@@ -575,7 +576,8 @@ async function solveDailyPlanWithToken(tokenOverride = null, label = "") {
     state.stats.answeredThisRun++;
     if (submitRes.isCorrect) {
       state.stats.correctThisRun++;
-      addLog(`${prefix}✓ To'g'ri (${reason})`, "success");
+      const learnedNote = !isMatching && reason && !reason.includes("Bilimlar bazasidan") ? " — bazaga qo'shildi" : "";
+      addLog(`${prefix}✓ To'g'ri (${reason}${learnedNote})`, "success");
     } else {
       addLog(`${prefix}✗ Xato (o'rganildi): ${(q.prompt || "").slice(0, 38)}...`, "warn");
     }

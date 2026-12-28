@@ -84,6 +84,15 @@ export class SolverEngine {
 
   async recordAnswer(questionId, prompt, correctOptionId, optionText = "") {
     if (!questionId || !correctOptionId) return;
+    const prev = this.questions[questionId];
+    if (
+      prev &&
+      (prev.correct_option_id || prev.correctOptionId) === correctOptionId &&
+      prev.prompt === (prompt || "") &&
+      prev.option_text === (optionText || "")
+    ) {
+      return;
+    }
     const entry = {
       correct_option_id: correctOptionId,
       prompt: prompt || "",
