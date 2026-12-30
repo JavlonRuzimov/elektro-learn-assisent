@@ -17,6 +17,8 @@ const els = {
   refreshBtn: document.getElementById("refreshBtn"),
   reloadExtBtn: document.getElementById("reloadExtBtn"),
   exportBtn: document.getElementById("exportBtn"),
+  geminiKeyInput: document.getElementById("geminiKeyInput"),
+  saveGeminiBtn: document.getElementById("saveGeminiBtn"),
   logsList: document.getElementById("logsList")
 };
 
@@ -218,6 +220,21 @@ chrome.runtime.onMessage.addListener((msg) => {
   if (msg && msg.type === "STATE_UPDATE" && msg.state) {
     renderState(msg.state);
   }
+});
+
+chrome.storage.local.get(["gemini_api_key"]).then((res) => {
+  if (res && res.gemini_api_key && els.geminiKeyInput) {
+    els.geminiKeyInput.value = res.gemini_api_key;
+  }
+});
+
+els.saveGeminiBtn.addEventListener("click", () => {
+  const key = (els.geminiKeyInput.value || "").trim();
+  chrome.runtime.sendMessage({ type: "SET_GEMINI_KEY", key }, () => {
+    els.statusLine.textContent = key
+      ? "Gemini API kaliti saqlandi (yangi savollarda faol)"
+      : "Gemini API kaliti o'chirildi";
+  });
 });
 
 refreshState();

@@ -55,6 +55,7 @@ export class SolverEngine {
   constructor() {
     this.questions = {};
     this.wrongOptions = {};
+    this.geminiApiKey = "";
     this.loaded = false;
   }
 
@@ -72,12 +73,15 @@ export class SolverEngine {
     }
 
     try {
-      const stored = await chrome.storage.local.get(["learned_questions", "wrong_options"]);
+      const stored = await chrome.storage.local.get(["learned_questions", "wrong_options", "gemini_api_key"]);
       if (stored && stored.learned_questions) {
         Object.assign(this.questions, stored.learned_questions);
       }
       if (stored && stored.wrong_options) {
         this.wrongOptions = stored.wrong_options;
+      }
+      if (stored && stored.gemini_api_key) {
+        this.geminiApiKey = String(stored.gemini_api_key).trim();
       }
     } catch (e) {
       console.warn("Learned KB load error:", e);
@@ -167,6 +171,15 @@ export class SolverEngine {
       if (normText && Array.isArray(entry.texts) && entry.texts.includes(normText)) return true;
     }
     return false;
+  }
+
+  async setGeminiApiKey(key) {
+    this.geminiApiKey = String(key || "").trim();
+    try {
+      await chrome.storage.local.set({ gemini_api_key: this.geminiApiKey });
+    } catch (e) {
+      console.warn("Failed to persist Gemini API key:", e);
+    }
   }
 
   getKnownCount() {
@@ -290,6 +303,63 @@ export class SolverEngine {
         : "Hevristik tahlil (eng batafsil variant)",
       isKnown: false
     };
+  }
+
+  async findBestAnswerWithAI(question) {
+    const localPick = this.findBestAnswer(question);
+    if (localPick.isKnown || localPick.reason === "Qolgan yagona variant" || !this.geminiApiKey) {
+      return localPick;
+    }
+
+    const options = question.options || [];
+    const filtered = options.filter((o) => !this.isOptionExcluded(question.id, question.prompt, o));
+    const candidates = filtered.length > 0 ? filtered : options;
+    if (candidates.length <= 1) return localPick;
+
+    const optionsList = candidates
+      .map((o, idx) => `${idx + 1}. ${(o.optionText || "").trim()}`)
+      .join("\n");
+    const promptText =
+      `Siz elektroenergetika va mehnat muhofazasi bo'yicha ekspertsiz. Quyidagi test savoliga faqat bitta to'g'ri javob raqamini (1 dan ${candidates.length} gacha) yozing, boshqa hech narsa yozmang.\n\n` +
+      `Savol: ${(question.prompt || "").trim()}\n\nVariantlar:\n${optionsList}\n\nJavob raqami:`;
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(this.geminiApiKey)}`;
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: promptText }] }],
+          generationConfig: { temperature: 0.1, maxOutputTokens: 16 }
+        })
+      });
+      if (!resp.ok) {
+        console.warn("Gemini API error:", resp.status);
+        return localPick;
+      }
+      const data = await resp.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const match = text.match(/\d+/);
+      if (match) {
+        const idx = parseInt(match[0], 10);
+        if (idx >= 1 && idx <= candidates.length) {
+          return {
+            optionId: candidates[idx - 1].id,
+            reason: "Gemini AI",
+            isKnown: false
+          };
+        }
+      }
+    } catch (e) {
+      console.warn("Gemini fallback failed:", e);
+    } finally {
+      clearTimeout(timer);
+    }
+
+    return localPick;
   }
 
   solveMatching(question) {

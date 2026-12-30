@@ -546,7 +546,7 @@ async function solveDailyPlanWithToken(tokenOverride = null, label = "") {
         tokenOverride
       );
     } else {
-      const picked = solver.findBestAnswer(q);
+      const picked = await solver.findBestAnswerWithAI(q);
       const optId = picked.optionId || (q.options && q.options[0] && q.options[0].id);
       reason = picked.reason;
       const wasNew = !picked.isKnown;
@@ -808,6 +808,11 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     runDailyPlan();
     sendResponse({ ok: true });
     return false;
+  }
+
+  if (msg.type === "SET_GEMINI_KEY") {
+    solver.setGeminiApiKey(msg.key || "").then(() => sendResponse({ ok: true }));
+    return true;
   }
 
   if (msg.type === "START_BATCH") {
