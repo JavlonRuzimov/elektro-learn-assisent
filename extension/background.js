@@ -4,7 +4,7 @@ import { EMPLOYEES, SARALANGAN_EMPLOYEES } from "./employees_data.js";
 const API_BASE = "https://elektrolearn-mobile.uzbekistonmet.uz/api";
 const OAUTH_LOGIN_URL = "https://cabinetid.uzbekistonmet.uz/api/oauth/login";
 const OAUTH_APPROVE_URL = "https://cabinetid.uzbekistonmet.uz/api/oauth/approve";
-const BATCH_DELAY_SECONDS = 60;
+const BATCH_DELAY_SECONDS = 15;
 
 const solver = new SolverEngine();
 
@@ -531,6 +531,8 @@ async function solveDailyPlanWithToken(tokenOverride = null, label = "") {
     const isMatching = q.type === "MATCHING";
     let submitRes;
     let reason = "";
+    let wrongSaved = false;
+    let wrongUpdated = false;
 
     if (isMatching) {
       const pairs = solver.solveMatching(q);
@@ -562,14 +564,23 @@ async function solveDailyPlanWithToken(tokenOverride = null, label = "") {
       );
 
       const alreadyById = Boolean(solver.questions[q.id] && (solver.questions[q.id].correct_option_id || solver.questions[q.id].correctOptionId));
+      const serverCorrectId =
+        submitRes.correctOptionId ||
+        submitRes.correct_option_id ||
+        (submitRes.correctOption && submitRes.correctOption.id) ||
+        "";
       if (submitRes.isCorrect) {
         await solver.recordAnswer(q.id, q.prompt, optId, chosenText);
         if (wasNew || !alreadyById) state.stats.newLearned++;
-      } else if (submitRes.correctOptionId) {
-        const correctObj = (q.options || []).find((o) => o.id === submitRes.correctOptionId);
-        const correctText = correctObj ? correctObj.optionText : submitRes.correctOptionId;
-        await solver.recordAnswer(q.id, q.prompt, submitRes.correctOptionId, correctText);
-        state.stats.newLearned++;
+      } else if (serverCorrectId) {
+        const correctObj = (q.options || []).find((o) => o.id === serverCorrectId);
+        const correctText = correctObj ? correctObj.optionText : serverCorrectId;
+        await solver.recordAnswer(q.id, q.prompt, serverCorrectId, correctText);
+        wrongSaved = true;
+        wrongUpdated = alreadyById;
+        if (!alreadyById) state.stats.newLearned++;
+      } else {
+        await solver.recordWrongAnswer(q.id, q.prompt, optId, chosenText);
       }
     }
 
@@ -578,8 +589,11 @@ async function solveDailyPlanWithToken(tokenOverride = null, label = "") {
       state.stats.correctThisRun++;
       const learnedNote = !isMatching && reason && !reason.includes("Bilimlar bazasidan") ? " — bazaga qo'shildi" : "";
       addLog(`${prefix}✓ To'g'ri (${reason}${learnedNote})`, "success");
+    } else if (wrongSaved) {
+      const note = wrongUpdated ? "bazada yangilandi" : "o'rganildi — bazaga qo'shildi";
+      addLog(`${prefix}✗ Xato (${note}): ${(q.prompt || "").slice(0, 38)}...`, "warn");
     } else {
-      addLog(`${prefix}✗ Xato (o'rganildi): ${(q.prompt || "").slice(0, 38)}...`, "warn");
+      addLog(`${prefix}✗ Xato (variant chiqarib tashlandi): ${(q.prompt || "").slice(0, 38)}...`, "warn");
     }
 
     await sleep(1000);
@@ -693,8 +707,8 @@ async function runBatchAllEmployees(listType = "all") {
   };
   addLog(
     doneBefore > 0
-      ? `[${listLabel}] Davom ettirilmoqda: ${doneBefore} ta bajarilgan, qolgan ${pendingEmployees.length} ta xodim (oraliq: 60s)`
-      : `[${listLabel}] (${employees.length} ta) uchun avto-yechish boshlandi (oraliq: 60s)`,
+      ? `[${listLabel}] Davom ettirilmoqda: ${doneBefore} ta bajarilgan, qolgan ${pendingEmployees.length} ta xodim (oraliq: ${BATCH_DELAY_SECONDS}s)`
+      : `[${listLabel}] (${employees.length} ta) uchun avto-yechish boshlandi (oraliq: ${BATCH_DELAY_SECONDS}s)`,
     "info"
   );
   broadcastState();

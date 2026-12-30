@@ -54,6 +54,7 @@ const COLLECTIVE_PATTERNS = [
 export class SolverEngine {
   constructor() {
     this.questions = {};
+    this.wrongOptions = {};
     this.loaded = false;
   }
 
@@ -71,9 +72,12 @@ export class SolverEngine {
     }
 
     try {
-      const stored = await chrome.storage.local.get(["learned_questions"]);
+      const stored = await chrome.storage.local.get(["learned_questions", "wrong_options"]);
       if (stored && stored.learned_questions) {
         Object.assign(this.questions, stored.learned_questions);
+      }
+      if (stored && stored.wrong_options) {
+        this.wrongOptions = stored.wrong_options;
       }
     } catch (e) {
       console.warn("Learned KB load error:", e);
@@ -99,14 +103,70 @@ export class SolverEngine {
       option_text: optionText || ""
     };
     this.questions[questionId] = entry;
+    const pKey = prompt ? `p:${normalizeText(prompt)}` : "";
+    const hadWrong = Boolean(this.wrongOptions[questionId] || (pKey && this.wrongOptions[pKey]));
+    if (hadWrong) {
+      delete this.wrongOptions[questionId];
+      if (pKey) delete this.wrongOptions[pKey];
+    }
     try {
       const stored = await chrome.storage.local.get(["learned_questions"]);
       const learned = (stored && stored.learned_questions) || {};
       learned[questionId] = entry;
-      await chrome.storage.local.set({ learned_questions: learned });
+      const payload = { learned_questions: learned };
+      if (hadWrong) payload.wrong_options = this.wrongOptions;
+      await chrome.storage.local.set(payload);
     } catch (e) {
       console.warn("Failed to persist learned answer:", e);
     }
+  }
+
+  async recordWrongAnswer(questionId, prompt, wrongOptionId, wrongOptionText = "") {
+    if (!wrongOptionId && !wrongOptionText) return;
+    const keys = [];
+    if (questionId) keys.push(questionId);
+    const normP = normalizeText(prompt || "");
+    if (normP) keys.push(`p:${normP}`);
+    if (!keys.length) return;
+
+    const normText = normalizeText(wrongOptionText || "");
+    let changed = false;
+    for (const k of keys) {
+      const entry = this.wrongOptions[k] || { ids: [], texts: [] };
+      if (wrongOptionId && !entry.ids.includes(wrongOptionId)) {
+        entry.ids.push(wrongOptionId);
+        changed = true;
+      }
+      if (normText && !entry.texts.includes(normText)) {
+        entry.texts.push(normText);
+        changed = true;
+      }
+      this.wrongOptions[k] = entry;
+    }
+
+    if (!changed) return;
+    try {
+      await chrome.storage.local.set({ wrong_options: this.wrongOptions });
+    } catch (e) {
+      console.warn("Failed to persist wrong option:", e);
+    }
+  }
+
+  isOptionExcluded(questionId, prompt, opt) {
+    if (!opt) return false;
+    const normText = normalizeText(opt.optionText || "");
+    const keys = [];
+    if (questionId) keys.push(questionId);
+    const normP = normalizeText(prompt || "");
+    if (normP) keys.push(`p:${normP}`);
+
+    for (const k of keys) {
+      const entry = this.wrongOptions[k];
+      if (!entry) continue;
+      if (opt.id && Array.isArray(entry.ids) && entry.ids.includes(opt.id)) return true;
+      if (normText && Array.isArray(entry.texts) && entry.texts.includes(normText)) return true;
+    }
+    return false;
   }
 
   getKnownCount() {
@@ -195,8 +255,20 @@ export class SolverEngine {
     const kbMatch = this.findByPrompt(question.prompt || "", options);
     if (kbMatch) return kbMatch;
 
-    // 3. Collective pattern heuristic
-    for (const opt of options) {
+    // 3. Filter out previously wrong options
+    const filtered = options.filter((o) => !this.isOptionExcluded(question.id, question.prompt, o));
+    const candidates = filtered.length > 0 ? filtered : options;
+
+    if (filtered.length === 1 && options.length > 1) {
+      return {
+        optionId: filtered[0].id,
+        reason: "Qolgan yagona variant",
+        isKnown: false
+      };
+    }
+
+    // 4. Collective pattern heuristic
+    for (const opt of candidates) {
       const clean = normalizeText(opt.optionText || "");
       if (COLLECTIVE_PATTERNS.some((p) => clean.includes(p))) {
         return {
@@ -207,13 +279,15 @@ export class SolverEngine {
       }
     }
 
-    // 4. Fallback: longest option text
-    const sorted = [...options].sort(
+    // 5. Fallback: longest option text among non-excluded candidates
+    const sorted = [...candidates].sort(
       (a, b) => (b.optionText || "").trim().length - (a.optionText || "").trim().length
     );
     return {
       optionId: sorted[0].id,
-      reason: "Hevristik tahlil (eng batafsil variant)",
+      reason: filtered.length < options.length
+        ? `Hevristik tahlil (${options.length - filtered.length} ta xato chiqarildi)`
+        : "Hevristik tahlil (eng batafsil variant)",
       isKnown: false
     };
   }
